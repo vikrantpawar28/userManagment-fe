@@ -1,0 +1,39 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-success">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">Transfer Balance</h3>
+                </div>
+                <div class="card-body">
+                    <form (ngSubmit)="send()">
+                        <div class="mb-3">
+                            <label class="form-label">Select Receiver (Next-Level)</label>
+                            <select name="receiverId" [(ngModel)]="data.receiverId" class="form-select" required>
+                                <option value="" disabled selected>Choose a user...</option>
+                                <option *ngFor="let u of users" [value]="u._id">
+                                    {{u.username}} (Bal: {{u.balance | currency}})
+                                </option>
+                            </select>
+                            <div *ngIf="users.length === 0" class="form-text text-danger">
+                                No users available to transfer to.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input name="amount" [(ngModel)]="data.amount" type="number" class="form-control" placeholder="0.00" min="1" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100" [disabled]="!data.receiverId || data.amount <= 0">
+                            Confirm Transfer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

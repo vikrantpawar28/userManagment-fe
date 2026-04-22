@@ -1,0 +1,37 @@
+<div class="auth-wrapper d-flex align-items-center justify-content-center">
+    <div class="card auth-card shadow-lg border-0">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-success">Create Account</h2>
+                <p class="text-muted">Join us today and start your journey</p>
+            </div>
+
+            <form (ngSubmit)="register()" #registerForm="ngForm">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Username</label>
+                    <input name="username" [(ngModel)]="form.username" class="form-control bg-light" placeholder="Choose a username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input name="password" [(ngModel)]="form.password" type="password" class="form-control bg-light" placeholder="Create a strong password" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Parent ID (Optional)</label>
+                    <input name="parentId" [(ngModel)]="form.parentId" class="form-control bg-light" placeholder="Enter parent ID if applicable">
+                </div>
+
+                <button type="submit" class="btn btn-success w-100 py-2 fw-bold mb-3 shadow-sm">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="mb-0 text-muted">Already have an account? 
+                    <a routerLink="/" class="text-success fw-bold text-decoration-none">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

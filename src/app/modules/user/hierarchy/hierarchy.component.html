@@ -1,0 +1,54 @@
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">User Hierarchy (Next Level)</h3>
+            <button (click)="loadHierarchy()" class="btn btn-sm btn-light">Refresh</button>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Balance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let u of users">
+                            <td>{{u.username}}</td>
+                            <td><span class="badge bg-info">{{u.role}}</span></td>
+                            <td>{{u.balance | currency}}</td>
+                            <td>
+                                <button (click)="viewDownline(u)" class="btn btn-sm btn-outline-primary me-2">View Downline</button>
+                                <button (click)="changePassword(u._id)" class="btn btn-sm btn-outline-warning">Change Password</button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="users.length === 0">
+                            <td colspan="4" class="text-center text-muted">No next-level users found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Downline Section -->
+    <div *ngIf="selectedUsername" class="card mt-4 shadow border-info">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">Full Downline for: {{selectedUsername}}</h4>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li *ngFor="let d of selectedUserDownline" class="list-group-item d-flex justify-content-between align-items-center">
+                    {{d.username}}
+                    <span class="badge bg-secondary rounded-pill">{{d.role}}</span>
+                </li>
+                <li *ngIf="selectedUserDownline.length === 0" class="list-group-item text-center text-muted">
+                    No sub-users found for this user.
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

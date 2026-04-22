@@ -1,0 +1,51 @@
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Balance Statement</h3>
+            <button (click)="loadStatement()" class="btn btn-sm btn-light">Refresh</button>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Date</th>
+                            <th>Transaction Type</th>
+                            <th>Sender</th>
+                            <th>Receiver</th>
+                            <th>Amount</th>
+                            <th>Balance Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let t of transactions">
+                            <td>{{t.createdAt | date:'medium'}}</td>
+                            <td>
+                                <span class="badge" [ngClass]="{
+                                    'bg-primary': t.type === 'TRANSFER',
+                                    'bg-warning text-dark': t.type === 'ADMIN_TRANSFER'
+                                }">{{t.type}}</span>
+                            </td>
+                            <td>{{t.sender?.username || 'System'}}</td>
+                            <td>{{t.receiver?.username}}</td>
+                            <td class="fw-bold">{{t.amount | currency}}</td>
+                            <td>
+                                <span *ngIf="t.sender?._id === currentUser?.id" class="text-danger fw-bold">
+                                    -{{t.amount | currency}}
+                                </span>
+                                <span *ngIf="t.receiver?._id === currentUser?.id" class="text-success fw-bold">
+                                    +{{t.amount | currency}}
+                                </span>
+                            </td>
+                        </tr>
+                        <tr *ngIf="transactions.length === 0">
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No transactions found in your history.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

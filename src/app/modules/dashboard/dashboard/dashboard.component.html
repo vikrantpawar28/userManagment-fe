@@ -1,0 +1,89 @@
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-primary">
+                <div class="card-body d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="text-primary mb-0">Welcome, {{user?.username}}!</h2>
+                        <p class="text-muted mb-0">Role: <span class="badge bg-info">{{user?.role}}</span></p>
+                    </div>
+                    <div class="text-end">
+                        <h3 class="mb-0 text-success">{{user?.balance | currency}}</h3>
+                        <small class="text-muted">Current Balance</small>
+                        <div *ngIf="user?.role === 'OWNER'" class="mt-2">
+                            <button (click)="selfRecharge()" class="btn btn-sm btn-outline-success">Self Recharge</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Summary -->
+    <div id="admin-summary" *ngIf="user?.role === 'ADMIN'" class="card shadow mb-4">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">System Summary (Admin Only)</h4>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let s of summary">
+                            <td>{{s.username}}</td>
+                            <td>{{s.role}}</td>
+                            <td>{{s.balance | currency}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card shadow">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Recent Transactions</h4>
+            <button (click)="loadTransactions()" class="btn btn-sm btn-outline-secondary">Refresh</button>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Type</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let t of transactions">
+                            <td>
+                                <span class="badge" [ngClass]="t.sender?._id === user?.id ? 'bg-danger' : 'bg-success'">
+                                    {{t.sender?._id === user?.id ? 'DEBIT' : 'CREDIT'}}
+                                </span>
+                            </td>
+                            <td>{{t.sender?.username || 'System'}}</td>
+                            <td>{{t.receiver?.username}}</td>
+                            <td [ngClass]="t.sender?._id === user?.id ? 'text-danger' : 'text-success'">
+                                {{t.sender?._id === user?.id ? '-' : '+'}}{{t.amount | currency}}
+                            </td>
+                            <td>{{t.createdAt | date:'short'}}</td>
+                        </tr>
+                        <tr *ngIf="transactions.length === 0">
+                            <td colspan="5" class="text-center text-muted">No transactions found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
